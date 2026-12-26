@@ -224,13 +224,13 @@ function setMusic(on){
  try{localStorage.setItem(musicKey,String(on))}catch{}
 }
 async function playMusic(){
- if(!enabled||document.hidden||clearVoices.size)return
+ if(!enabled||$('#play-area').hidden||document.hidden||clearVoices.size)return
  try{
   if(!context)context=new AudioContext()
   await context.resume()
   if(!loading)loading=fetch('bgm.wav').then(r=>r.arrayBuffer()).then(data=>context.decodeAudioData(data))
   const buffer=await loading
-  if(!enabled||document.hidden||clearVoices.size){context.suspend();return}
+  if(!enabled||$('#play-area').hidden||document.hidden||clearVoices.size){context.suspend();return}
   if(track)return
   const gain=context.createGain()
   gain.gain.value=.15
@@ -261,14 +261,20 @@ document.addEventListener('visibilitychange',()=>{
 })
 
 $('#deck-name').textContent=deck.title
-try{
- const last=localStorage.getItem(key+'.entry')
- if(last)$('#previous').textContent='前回の選択　'+(last==='on'?'音あり':'音なし')
-}catch{}
-function enterGame(event,on){
+function showPreference(){
+ const previous=$('#previous')
+ previous.replaceChildren()
+ if(enabled!==soundOn){
+  button((enabled?'BGM':'SE')+'のみで遊ぶ（前回の設定）',e=>enterGame(e,enabled,soundOn),previous)
+ }else{
+  previous.textContent='前回の設定　'+(enabled?'音あり':'音なし')
+ }
+}
+try{if(localStorage.getItem(key+'.entry'))showPreference()}catch{}
+function enterGame(event,on,se=on){
  event.stopPropagation()
  try{localStorage.setItem(key+'.entry',on?'on':'off')}catch{}
- if(soundOn!==on)toggle.click()
+ if(soundOn!==se)toggle.click()
  setMusic(on)
  $('#cover').hidden=true
  $('#play-area').hidden=false
@@ -279,3 +285,26 @@ function enterGame(event,on){
 $('#with-audio').onclick=e=>enterGame(e,true)
 $('#silent').onclick=e=>enterGame(e,false)
 $('#credits-open').onclick=()=>$('#credits').showModal()
+
+function returnToTitle(){
+ modal.close()
+ $('#play-area').hidden=true
+ context?.suspend()
+ start(size)
+ showPreference()
+ $('#cover').hidden=false
+ window.scrollTo(0,0)
+ $(enabled!==soundOn?'#previous button':enabled?'#with-audio':'#silent').focus({preventScroll:true})
+}
+$('#home').onclick=()=>{
+ if((!first&&!moves)||pairs===size)return returnToTitle()
+ popup(`<img src="${deck.guide}" alt="黒猫">
+  <h2 id="home-question">タイトルに戻る？</h2>
+  <p>今のゲームは最初からになるけど、集めたカードは残るよ。</p>`,'つづける')
+ const actions=document.createElement('div')
+ actions.className='home-actions'
+ actions.append(modal.querySelector('.primary'))
+ actions.prepend(button('戻る',returnToTitle,modal))
+ modal.append(actions)
+ actions.querySelector('.primary').focus()
+}

@@ -150,3 +150,20 @@ dialog:has(.pair-example){text-wrap:balance}
 .storage-note{font-size:13px;line-height:1.6;text-wrap:balance;margin:8px auto 14px;color:#604b66}
 @media(max-height:660px) and (orientation:portrait){.moonlit{width:31svh}#previous{margin:4px 0;font-size:12px}.byline{font-size:12px}}
 #credits a{color:#583a72;text-underline-offset:4px}
+
+#home{color:#795323;gap:5px;border-right:1px solid #d4bc91;padding:6px 15px 6px 0}
+#home svg{color:#ae7e30}
+.home-actions{display:flex;justify-content:center;gap:12px}
+.home-actions button{margin:0;padding:8px 20px;border:1px solid #836492;border-radius:30px}
+#home-question+p{text-wrap:balance}
+#previous button{display:inline;margin:0;padding:4px;width:auto;font:inherit;border:none;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:800px){
+ #home{flex-direction:column;font-size:10px;gap:0;padding:0 6px 0 0;min-width:34px}
+ #home svg{width:20px}
+ header h1 svg{display:none}
+}
+@media(max-width:430px){
+ header h1{display:block;white-space:normal;text-align:center;font-size:13px;line-height:1.4}
+ header h1 span{display:block;white-space:nowrap}
+ #book{white-space:nowrap}
+}
