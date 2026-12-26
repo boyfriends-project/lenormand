@@ -1,0 +1,51 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ルノルマン 神経衰弱</title>
+<meta name="description" content="黒猫と一緒に、神経衰弱で遊びながらルノルマンカード36枚の意味を覚えよう。初級から上級まで、集めたカードは図鑑で読めます。">
+<meta property="og:url" content="https://boyfriends-project.github.io/lenormand/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ルノルマン 神経衰弱">
+<meta property="og:description" content="黒猫と遊んで覚える、36枚のカードの意味。ペアをそろえて図鑑を完成させよう！">
+<meta property="og:image" content="https://boyfriends-project.github.io/lenormand/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="満月の前でカードを掲げる黒猫と「ルノルマン 神経衰弱」のタイトル">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://boyfriends-project.github.io/lenormand/ogp.jpg">
+<link rel="stylesheet" href="style.css">
+<div id="cover">
+ <div class="opening">
+  <div class="moonlit"><img src="cat.png" alt="星のカードを持つ黒猫"></div>
+  <div class="welcome">
+   <div class="ornament" aria-hidden="true">✦　 ☾　 ✦</div>
+   <h1><span id="deck-name"></span>神経衰弱</h1>
+   <div class="rule" aria-hidden="true">✧</div>
+   <button id="with-audio"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z M16 9Q19 12 16 15M19 5Q26 12 19 19"/></svg>音ありで遊ぶ</button>
+   <button id="silent"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z M16 10L21 15M21 10L16 15"/></svg>音なしで遊ぶ</button>
+   <div id="previous"></div>
+   <div class="byline"><span id="maker">© oribefumi</span>
+   <button id="credits-open" aria-haspopup="dialog">クレジット</button></div>
+  </div>
+ </div>
+</div>
+<dialog id="credits" aria-labelledby="credits-title">
+ <h2 id="credits-title">クレジット</h2>
+ <b>ゲーム制作</b>
+ <p id="credit-name">oribefumi</p>
+ <b>音楽・効果音</b>
+ <p id="credit-music">BGM・効果音制作　Suno</p>
+ <p id="credit-se">効果音素材　<a href="https://soundeffect-lab.info/" target="_blank" rel="noopener noreferrer">効果音ラボ</a></p>
+ <form method="dialog"><button class="primary">閉じる</button></form>
+</dialog>
+<div id="play-area" hidden>
+<header><h1><svg viewBox="0 0 50 50" fill="#be9043"><path d="M28 3A22 22 0 1 0 47 32A19 19 0 0 1 28 3M35 8L37 17 44 19 37 21 35 30 33 21 26 19 33 17Z"/></svg><span id="title"></span> 神経衰弱</h1>
+<button id="book"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg>カード図鑑 <small></small></button>
+<button id="se-toggle" aria-label="効果音">SE</button>
+<button id="music" aria-label="BGM" aria-pressed="false" title="BGM"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="mute" d="M16 10L21 15M21 10L16 15"/><path class="wave" d="M16 9Q19 12 16 15M19 5Q26 12 19 19"/></svg></button>
+<button id="help" aria-label="遊び方"><b>?</b><span>遊び方</span></button></header>
+<main><aside><div id="talk" aria-live="polite"></div><img id="cat" alt="案内役の黒猫">
+<section><h2>難易度</h2><div id="levels"></div></section></aside>
+<article><nav><span>ペア <strong id="pairs"></strong></span><span>手数 <strong id="moves"></strong></span>
+<button id="reset" aria-label="やり直す"><svg viewBox="0 0 24 24"><path d="M4 10A8.5 8.5 0 1 1 5 17M4 4V10H10"/></svg><span>やり直す</span></button></nav>
+<div id="grid"></div></article></main>
+<div id="music-message" role="status"></div><div id="warning" role="status"></div><dialog></dialog></div>
+<script id="line-data" type="application/json">{"start":"カードを2枚めくって、同じ絵柄を見つけよう！","facts":["ルノルマンカードは、フランスで活躍した占い師、マリー・アン・アデレード・ルノルマンにちなんで名づけられたんだよ！","ルノルマンカードの原型は、ドイツで誕生した「希望のゲーム」という遊戯用カードなんだよ。","「希望のゲーム」は、すごろくのように遊ぶこともできたんだ。","ルノルマンの名前を冠したカードが普及したのは、彼女が亡くなった後なんだよ。","ルノルマンカードには、トランプのマークと数字が描かれているものもあるよ。","ルノルマンカードは、カード同士を組み合わせて読むのが得意なんだ。","36枚すべてのカードを並べる占い方を、グランタブローと呼ぶんだよ。","グランタブローは、フランス語で「大きな絵」という意味なんだ。"],"murmurs":["魚のカードを見ると、お腹が空くんだよね。","ネズミのカード？　私に任せて。","水晶玉は持ってないよ。マウスなら持ってるけど。","占い師ではないよ。占いで遊ぶ猫だよ。","猫のカードがないのは、ちょっと納得いかないなぁ。","カードを集めるって楽しいよね。","そろそろお昼寝の時間かなぁ。","私の肉球では、カードをめくるのが大変なんだ。","クローバーを見つけたら、いいことがあるかもね。","36枚全部集められるかな？","私は黒猫だけど、幸運を運ぶ猫だよ。"]}</script><script src="deck.js"></script><script src="se.js"></script><script src="game.js"></script></html>

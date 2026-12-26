@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 210" fill="none" stroke="#f2ce89">
+<defs>
+<radialGradient id="bg"><stop stop-color="#825c98"/><stop offset="1" stop-color="#50366e"/></radialGradient>
+<linearGradient id="g" x2=".5" y2="1"><stop stop-color="#fff2b7"/><stop offset="1" stop-color="#e8ac61"/></linearGradient>
+<path id="star" d="M0-10Q1-1 7 0Q1 1 0 10Q-1 1-7 0Q-1-1 0-10" fill="url(#g)" stroke="none"/>
+<g id="top">
+<path d="M10 54V25Q25 25 25 10H64L75 17 86 10H125Q125 25 140 25V54M10 42Q34 42 40 10M110 10Q116 42 140 42" stroke-width=".8"/>
+<use href="#star" x="16" y="16"/><use href="#star" x="134" y="16"/>
+<use href="#star" x="75" y="34"/><path d="M75 45V59M69 34H57M81 34H93M10 58V105M140 58V105"/>
+<path d="M30 80Q75 34 120 80" stroke-dasharray="1 4"/>
+<use href="#star" x="36" y="57"/><use href="#star" x="114" y="57"/>
+<path d="M22 71l3 3-3 3-3-3zM128 71l3 3-3 3-3-3zM75 7l4 4-4 3-4-3z" fill="#efc583"/>
+</g></defs>
+<rect x="1" y="1" width="148" height="208" rx="10" fill="url(#bg)" stroke-width="2"/>
+<rect x="5" y="5" width="140" height="200" rx="6"/>
+<use href="#top"/><use href="#top" transform="rotate(180 75 105)"/>
+<circle cx="75" cy="105" r="43" stroke-width=".7"/><circle cx="75" cy="105" r="39" stroke-dasharray="1 4"/>
+<path d="M76 75A31 31 0 1 0 105 114A26 26 0 0 1 76 75" fill="url(#g)"/>
+<use href="#star" transform="translate(87 95) scale(1.55)"/><use href="#star" x="101" y="83"/><use href="#star" x="22" y="105"/><use href="#star" x="128" y="105"/>
+</svg>
